@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier des mots – CE2</title>
+<style>
+:root{--ink:#20344a;--muted:#60748a;--paper:#fff;--bg:#f4f8fc;--line:#dce7f1;--blue:#2068aa;--blue-dark:#174b81;--green:#147453;--green-light:#e4f6ed;--orange:#9a531f;--orange-light:#fff0dd;--shadow:0 6px 24px #20344a0c;--r:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button,input,select{outline-offset:4px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2279b8}header{background:#fff;border-bottom:1px solid var(--line);padding:17px max(24px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{background:#e2eefc;width:49px;height:49px;border-radius:14px;display:grid;place-items:center;font-size:27px}.brand h1{font-size:23px;margin:0;letter-spacing:-.7px;line-height:1.2}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px;font-weight:650}.tag{background:#e6f4f0;border-radius:99px;color:#226c5b;padding:6px 13px;font-weight:750;font-size:13px;white-space:nowrap}main{max-width:1200px;margin:auto;padding:28px 24px 44px}.hero{padding:24px 30px;background:linear-gradient(112deg,#183c67,#256da9);border-radius:24px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.hero h2{margin:0;font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-.6px}.hero p{margin:9px 0 0;color:#e3effb;font-size:16px}.hero-art{font-size:50px;flex-shrink:0;transform:rotate(-8deg);padding:10px}.section-title{font-size:20px;margin:0 0 16px;line-height:1.3}.setup-layout{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(300px,.98fr);gap:22px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}.themes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.theme{border:2px solid #e6edf3;border-radius:16px;background:#fff;padding:13px 10px 12px;text-align:left;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:var(--ink);transition:background .15s,border .15s}.theme:hover{background:#f5f9fe;border-color:#a9c5df}.theme.selected{border-color:var(--blue);background:#edf5fd;box-shadow:inset 0 0 0 1px var(--blue)}.theme .emoji{font-size:24px;line-height:1.2;background:color-mix(in srgb,var(--accent) 12%, white);border-radius:10px;padding:5px;margin-bottom:6px}.theme b{font-size:15px;line-height:1.25}.theme small{font-size:12px;color:var(--muted);margin-top:5px}.block{margin-bottom:20px}.label{display:block;font-weight:780;font-size:16px;margin-bottom:9px}.modes{display:grid;gap:8px}.mode{padding:12px 12px;display:grid;grid-template-columns:36px 1fr 19px;align-items:center;gap:10px;text-align:left;border:2px solid #e3ebf2;background:#fff;color:var(--ink);border-radius:14px}.mode:hover{background:#f6fafc}.mode.selected{border-color:var(--blue);background:#edf5fd}.mode span.icon{font-size:23px}.mode b{display:block;font-size:16px;line-height:1.3}.mode small{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:3px}.mode .dot{width:18px;height:18px;border:2px solid #b2c2d0;border-radius:50%}.mode.selected .dot{border:5px solid var(--blue);background:#fff}select{width:100%;border:1px solid #c9d9e8;border-radius:10px;background:#fff;padding:10px 12px;color:var(--ink)}.choice-row{display:flex;gap:8px;flex-wrap:wrap}.choice{flex:1;padding:9px 8px;border:2px solid #e3ebf2;border-radius:10px;color:var(--ink);background:#fff;font-weight:750}.choice.selected{border-color:var(--blue);background:#edf5fd;color:#174e83}.primary,.secondary,.quiet{border-radius:12px;padding:12px 18px;font-weight:780;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:47px}.primary{border:1px solid var(--blue);background:var(--blue);color:#fff}.primary:hover{background:var(--blue-dark)}.secondary{background:#fff;border:1px solid #bccfe1;color:#24527b}.secondary:hover,.quiet:hover{background:#edf5fd}.quiet{padding:9px 12px;border:1px solid transparent;background:transparent;color:#24527b}.full{width:100%}.hint-text{font-size:13px;color:var(--muted);margin:7px 0 0}.notice{font-size:13px;color:var(--orange);background:var(--orange-light);padding:9px 12px;border-radius:10px;margin:8px 0 0}.game-shell{max-width:850px;margin:auto}.game-top{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:15px}.theme-pill{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-weight:750;display:inline-flex;gap:8px;align-items:center}.progress-info{display:flex;justify-content:space-between;font-size:14px;font-weight:750;color:#50697f;margin:6px 0}.progress-track{height:11px;background:#dfeaf3;border-radius:10px;overflow:hidden;margin-bottom:19px}.progress-fill{background:linear-gradient(90deg,#2c79b9,#4da8c7);height:100%;border-radius:10px;transition:width .25s}.game-card{padding:28px 34px 32px}.game-title{font-size:clamp(22px,3.8vw,30px);letter-spacing:-.6px;margin:0 0 5px;text-align:center;line-height:1.25}.game-sub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 17px}.prompt-box{border:1px solid #d5e5f4;border-radius:19px;background:#f0f7ff;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;margin:15px 0 18px;gap:12px}.prompt-label{color:#4a6886;font-weight:700;font-size:14px}.word{font-size:clamp(25px,4.7vw,43px);font-weight:770;line-height:1.35;letter-spacing:.3px;overflow-wrap:anywhere;white-space:pre-wrap;color:#173b63}.word.masked{letter-spacing:2px}.prompt-clue{font-size:14px;color:#536d86;font-weight:650}.question-kind{margin:5px auto 0;color:#5e7486;font-size:14px;text-align:center}.answer-label{font-size:17px;font-weight:750;display:block;margin:10px 0 6px}.answer{width:100%;border:2px solid #adc5dd;min-height:57px;border-radius:13px;padding:11px 15px;font-size:24px;color:var(--ink);background:white;caret-color:#164f8f}.answer:focus{border-color:var(--blue);outline:3px solid #e3effc;outline-offset:0}.answer.correct{border-color:#239367;background:#f1fbf5}.answer.wrong{border-color:#d99448;background:#fffaf0}.keyboard{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}.keyboard span{font-size:12px;font-weight:700;color:var(--muted);margin:0 3px 0 0}.key{min-width:36px;min-height:37px;background:#fff;border:1px solid #cbd9e6;border-radius:8px;color:#294a69;font-weight:700;font-size:18px;padding:3px 8px}.key:hover{background:#eaf3fb}.game-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:20px;flex-wrap:wrap}.game-actions .primary{min-width:142px}.action-pair{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.feedback{border-radius:12px;padding:13px 14px;margin-top:16px;font-weight:700}.feedback:empty{display:none}.feedback.good{color:var(--green);background:var(--green-light)}.feedback.bad{color:#86511f;background:var(--orange-light)}.feedback .correction{display:block;margin:6px 0 2px;color:#6d3512;font-size:21px;font-weight:780;overflow-wrap:anywhere}.feedback .small{display:block;font-size:14px;font-weight:500}.results{text-align:center}.result-icon{font-size:56px}.result-title{font-size:30px;margin:0}.result-detail{color:var(--muted);margin:8px 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{padding:17px 7px;background:#f3f8fc;border:1px solid var(--line);border-radius:14px}.stat b{display:block;font-size:31px;line-height:1.2;color:#245b8b}.stat span{font-size:13px;color:#526b80;font-weight:700}.stat:first-child{background:#e8f7ef;border-color:#caeada}.stat:first-child b{color:#247650}.review-list{text-align:left;margin:20px 0;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:16px}.review-list h3{margin:0 0 10px;font-size:17px}.review-list ul{margin:0;list-style:none;padding:0;display:grid;gap:7px}.review-list li{padding:8px 9px;border-radius:8px;background:#fff;border:1px solid #e3ebf2;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.review-list li span{color:var(--muted);font-size:13px}.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}footer{max-width:1200px;margin:auto;color:#6e8498;font-size:12px;padding:0 24px 20px;text-align:center}.hidden,[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.setup-layout{grid-template-columns:1fr}.themes-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){header{padding:12px 14px}.brand-icon{width:40px;height:40px;font-size:23px}.brand h1{font-size:19px}.brand p{font-size:11px}.tag{font-size:11px;padding:5px 8px}main{padding:17px 13px 35px}.hero{padding:20px;margin-bottom:18px}.hero-art{font-size:35px;padding:0}.hero p{font-size:14px}.panel{padding:15px}.themes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme{min-height:96px}.game-card{padding:18px 15px}.prompt-box{padding:15px 8px;min-height:140px}.game-top{gap:4px}.game-top .quiet{font-size:13px;padding:6px}.theme-pill{font-size:12px;padding:6px 10px}.answer{font-size:21px}.stats{gap:6px}.stat span{font-size:11px}.stat b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">✏️</div><div><h1>Atelier des mots</h1><p>Vocabulaire et orthographe</p></div></div><div class="tag">CE2</div></header>
+<main>
+<section id="setup">
+ <div class="hero"><div><h2>À toi de jouer avec les mots !</h2><p>Choisis un thème, puis entraîne-toi à écrire les mots sans faute.</p></div><div class="hero-art" aria-hidden="true">📚</div></div>
+ <div class="setup-layout">
+  <div class="panel"><h2 class="section-title">Choisis ton thème</h2><div class="themes-grid" id="themes" role="group" aria-label="Thème"></div></div>
+  <div class="panel"><h2 class="section-title">Prépare ta séance</h2>
+   <div class="block"><label class="label" for="groupSelect">Catégorie de mots</label><select id="groupSelect"></select></div>
+   <div class="block"><div class="label" id="modeLabel">Niveau d’entraînement</div><div id="modes" class="modes" role="group" aria-labelledby="modeLabel"></div><p class="notice hidden" id="audioSetup"></p></div>
+   <div class="block"><div class="label" id="lengthLabel">Nombre de mots</div><div class="choice-row" id="lengths" role="group" aria-labelledby="lengthLabel"></div><p class="hint-text" id="available"></p></div>
+   <button id="start" type="button" class="primary full">Commencer →</button>
+  </div>
+ </div>
+</section>
+<section id="game" class="game-shell hidden">
+ <div class="game-top"><button class="quiet" id="home">← Choisir un thème</button><div class="theme-pill" id="gameTheme"></div></div>
+ <div class="progress-info"><span id="counter"></span><span id="score"></span></div>
+ <div class="progress-track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="progressFill" class="progress-fill"></div></div>
+ <div class="panel game-card">
+  <h2 class="game-title" id="gameTitle"></h2><p class="game-sub" id="instruction"></p>
+  <div class="prompt-box">
+   <div class="prompt-label" id="promptLabel"></div>
+   <div class="word" id="displayWord"></div>
+   <button class="secondary hidden" id="hideWord">Je suis prêt(e) !</button>
+   <button class="secondary hidden" id="listen">🔊 Écouter le mot</button>
+   <div class="prompt-clue" id="promptClue"></div>
+  </div>
+  <p class="question-kind" id="categoryClue"></p>
+  <form id="answerForm" novalidate>
+   <label class="answer-label" for="answer">Écris le mot ou le groupe de mots en entier :</label>
+   <input id="answer" class="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="instruction feedback" placeholder="Ta réponse ici…" />
+   <div class="keyboard" id="keyboard"><span>Lettres spéciales :</span></div>
+   <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+   <div class="game-actions"><div class="action-pair">
+    <button class="quiet" type="button" id="hint">💡 Un indice</button>
+    <button class="quiet" type="button" id="skip">Passer</button>
+   </div><button type="submit" class="primary" id="validate">Vérifier</button></div>
+  </form>
+ </div>
+</section>
+<section id="results" class="game-shell hidden">
+ <div class="panel results">
+  <div class="result-icon" aria-hidden="true">🏆</div><h2 class="result-title">Séance terminée !</h2><p class="result-detail" id="resultDetail"></p>
+  <div class="stats"><div class="stat"><b id="statFirst"></b><span>Justes du premier coup</span></div><div class="stat"><b id="statCorrected"></b><span>Avec indice ou corrigés</span></div><div class="stat"><b id="statSkipped"></b><span>Mots passés</span></div></div>
+  <div class="review-list hidden" id="reviewList"><h3>Mots à revoir</h3><ul id="reviewWords"></ul></div>
+  <div class="result-actions"><button class="primary hidden" id="review">Revoir ces mots</button><button class="secondary" id="again">Nouvelle série</button><button class="quiet" id="backSetup">Changer de thème</button></div>
+ </div>
+</section>
+</main>
+<footer>Vocabulaire issu des thèmes de « Autour du mot », MHF – Mes mini-fichiers CE2 (captures fournies). Activités originales.</footer>
+<script>
+const THEMES = [
+ {id:'ecole',name:"L’école",emoji:'🎒',color:'#387fbd',groups:[
+ ['Les lieux',"l’école;la classe;la cantine;le self;la cour de récréation;le préau;les couloirs;les toilettes;la salle des professeurs"],
+ ['Les personnes',"les élèves;les enfants;la maitresse;le maitre;la directrice;le directeur;les animateurs"],
+ ['Le matériel',"une chaise;une trousse;une règle;un taille-crayon;un stylo;un feutre;une feuille;un cahier;un classeur;un agenda;une gomme;du papier"],
+ ['Les actions',"travailler;apprendre;écrire;lire;calculer;corriger;inventer;se concentrer;rédiger;comprendre;réfléchir;jouer;manger"],
+ ['Les matières',"les mathématiques;la géométrie;le calcul;la numération;les problèmes;le français;la lecture;l’écriture;questionner le monde;l’anglais;le sport"],
+ ['Les consignes',"souligner;surligner;entourer;encadrer;recopier;compléter;relier;colorier;écrire;tracer"],
+ ['Autour de compter',"compter;comptage;comptable;comptabilité;recompter;compte;comptoir"],
+ ['Les mots en -tion et -ssion',"la récréation;une addition;une soustraction;une multiplication;une correction;une animation;une punition;la mémorisation;une interrogation;une solution;une invention;une mission;une passion"]
+ ]},
+ {id:'odeurs',name:'Les odeurs',emoji:'🌸',color:'#b95d88',groups:[
+ ['Les aliments',"la pomme;le kiwi;la fraise;la noix de coco;l’abricot;les gâteaux;les bonbons;le miel;le chocolat;la vanille;les noix;la noisette;la pizza;le fromage"],
+ ['La nature',"l’air marin;la mer;l’herbe mouillée;la rose;la jacinthe;la lavande;le sapin;le chêne;l’érable;les champignons;la terre;la pluie"],
+ ['Les verbes',"sentir;embaumer;exhaler;répandre;émaner;empester"],
+ ['Les noms',"une odeur;un parfum;une senteur;une fragrance;un effluve;un arôme"],
+ ['Les adjectifs (au féminin singulier)',"fraiche;écœurante;agréable;désagréable;puissante;discrète;tenace;subtile;sucrée;poivrée"]
+ ]},
+ {id:'emotions',name:'Les émotions',emoji:'😊',color:'#c3812c',groups:[
+ ['La peur',"inquiet|masculin;inquiète|féminin;craintif|masculin;craintive|féminin;effrayé|masculin;effrayée|féminin;affolé|masculin;affolée|féminin;angoissé|masculin;angoissée|féminin;terrorisé|masculin;terrorisée|féminin"],
+ ['La colère',"contrarié|masculin;contrariée|féminin;frustré|masculin;frustrée|féminin;agacé|masculin;agacée|féminin;énervé|masculin;énervée|féminin;exaspéré|masculin;exaspérée|féminin;furieux|masculin;furieuse|féminin;enragé|masculin;enragée|féminin"],
+ ['La tristesse',"déçu|masculin;déçue|féminin;peiné|masculin;peinée|féminin;chagriné|masculin;chagrinée|féminin;triste;abattu|masculin;abattue|féminin;accablé|masculin;accablée|féminin"],
+ ['La joie',"ravi|masculin;ravie|féminin;gai|masculin;gaie|féminin;enthousiaste;joyeux|masculin;joyeuse|féminin;heureux|masculin;heureuse|féminin;excité|masculin;excitée|féminin;exalté|masculin;exaltée|féminin"]
+ ]},
+ {id:'corps',name:'Le corps humain',emoji:'🖐️',color:'#c56e48',groups:[
+ ['Les parties du corps',"la tête;les cheveux;les yeux;le cou;le bras;l’épaule;le coude;le ventre;la main;la jambe;le genou;la cheville;le pied;les orteils"],
+ ['Le visage',"le front;l’œil;les sourcils;les oreilles;le nez;la joue;la bouche;le menton"],
+ ['La main',"les phalanges;l’ongle;le doigt;le dos de la main"],
+ ['Autour de bras et de cœur',"brasser;le brassage;un brassard;embrasser;le cœur"]
+ ]},
+ {id:'portrait1',name:'Le portrait – 1',emoji:'👩🏽‍🦱',color:'#8269ba',groups:[
+ ['Les cheveux (masculin pluriel)',"frisés;crépus;rares;clairsemés;bouclés;lisses;raides;abondants;épais"],
+ ['Autre description des cheveux',"chauve|singulier"],
+ ['Les couleurs des cheveux (masculin singulier)',"blond;châtain;brun;noir;grisonnant;roux;gris;poivre et sel"],
+ ['Les yeux',"grand|masculin singulier;petit|masculin singulier;globuleux|masculin;en amande;cernés|masculin pluriel"],
+ ['Les couleurs des yeux (masculin singulier)',"bleu;vert;marron;noisette;noir;vairon"],
+ ['Le corps (masculin singulier)',"maigre;maigrichon;squelettique;menu;chétif;svelte;frêle;gras;gros;rond;obèse;corpulent;robuste;trapu;vigoureux"],
+ ['Les expressions',"ouvrir l’œil;en un clin d’œil;sauter aux yeux"]
+ ]},
+ {id:'portrait2',name:'Le portrait – 2',emoji:'🖼️',color:'#9b65a3',groups:[
+ ['Le visage (masculin singulier)',"allongé;ovale;maigre;lisse;délicat;rond;carré;joufflu;ridé;massif"],
+ ['Le nez (masculin singulier)',"aplati;crochu;droit;retroussé"],
+ ['Les lèvres (féminin pluriel)',"charnues;pulpeuses;étroites;minces"],
+ ['Le teint (masculin singulier)',"pâle;blafard;hâlé;bronzé"],
+ ['Le menton (masculin singulier)',"fuyant;en galoche;carré;petit"]
+ ]},
+ {id:'recette',name:'La recette',emoji:'🥣',color:'#ca7331',groups:[
+ ['Les ingrédients',"le sel;le poivre;le sucre;la farine;les œufs;le lait;le beurre;la viande;les légumes;les fruits"],
+ ['Les verbes',"mélanger;couper;cuire;verser;fouetter;éplucher;hacher;battre;démouler;enfourner"],
+ ['Les ustensiles',"une balance;une louche;un éplucheur"],
+ ['Autour de cuisiner',"cuisiner"]
+ ]},
+ {id:'metiers',name:'Les métiers',emoji:'🧑🏽‍🚒',color:'#377e85',groups:[
+ ['Les professions',"un astronaute;un professeur;une danseuse;une dentiste;une avocate;un cuisinier;un coiffeur;un pompier;un pâtissier;un infirmier"],
+ ['Les verbes',"travailler;former;gagner"],
+ ['Les synonymes',"un emploi;une profession;une occupation;une activité"],
+ ['Les mots en -ier et -ière',"un cuisinier;une cuisinière;un pâtissier;une pâtissière;un infirmier"]
+ ]},
+ {id:'ville',name:'La ville',emoji:'🏙️',color:'#54759d',groups:[
+ ['Les lieux',"les magasins;le cinéma;le quartier;le parc;la maison;la poste;l’école;la mairie;la librairie;l’hôpital"],
+ ['Les mots en lien (masculin singulier)',"urbain;citadin;bruyant;moderne;dense;touristique"],
+ ['Les espaces habités',"un hameau;un bourg;un village;une agglomération"]
+ ]},
+ {id:'transports',name:'Les transports',emoji:'🚆',color:'#3385a3',groups:[
+ ['Les transports maritimes',"une embarcation;une barque;un canoë;une péniche;un voilier;un paquebot"],
+ ['Les transports aériens',"une montgolfière;un deltaplane;un avion;un hélicoptère"],
+ ['Les transports routiers',"une voiture;un autobus;un poids lourd"],
+ ['Les transports ferroviaires',"le métro;le train;le TGV;le tramway"],
+ ['Les mots en lien',"voyager;un passager;rouler;conduire;embarquer;descendre;stationner;la carte"]
+ ]},
+ {id:'campagne',name:'La campagne',emoji:'🌾',color:'#658b3b',groups:[
+ ['Les paysages',"un champ;une prairie;une colline;une forêt;un verger;un potager"],
+ ['Les bâtiments',"une grange;une ferme;une basse-cour;un village"],
+ ['Les animaux',"la poule;la vache;le jars"],
+ ['Les mots en lien',"cultiver;semer;planter;récolter;arroser;cueillir;élever;rural|masculin singulier;une agricultrice;un agriculteur;l’agriculture;le marché"],
+ ['Autour de fleur',"fleur"]
+ ]},
+ {id:'animaux',name:'Les animaux',emoji:'🐬',color:'#42896b',groups:[
+ ['Les oiseaux',"le moineau;la mésange;la pie"],
+ ['Les insectes',"une fourmi;un papillon"],
+ ['Les reptiles',"un boa;un caméléon;un alligator"],
+ ['Les mammifères terrestres',"un lapin;un chien;un cheval"],
+ ['Les mammifères marins',"une baleine;un dauphin;le phoque"],
+ ['Les mots en lien',"herbivore;omnivore;frugivore;migration;hibernation;un troupeau;un essaim;une meute"],
+ ['Les expressions',"dormir comme un loir;verser des larmes de crocodile;avoir une faim de loup;avoir une mémoire d’éléphant"]
+ ]},
+ {id:'loisirs',name:'Les loisirs',emoji:'🎨',color:'#a76a42',groups:[
+ ['Les arts',"la musique;la peinture;le théâtre;le dessin;la photographie;la danse;le chant;le cinéma"],
+ ['À l’extérieur',"le jardinage;la randonnée;la pêche;le camping;le vélo"],
+ ['À la maison',"le bricolage;la cuisine;la lecture;les jeux de société"],
+ ['Les verbes',"gagner;remporter;triompher;jouer"]
+ ]},
+ {id:'piscine',name:'La piscine',emoji:'🏊🏽',color:'#208eaf',groups:[
+ ['Les lieux',"les vestiaires;le bassin;la pataugeoire;le pédiluve"],
+ ['Les accessoires',"une frite;une bouée"],
+ ['L’équipement',"le maillot de bain;le bonnet de bain;les lunettes;la serviette"],
+ ['Les verbes',"nager;sauter;glisser;plonger"]
+ ]}
+];
+const MODES=[
+ {id:'copy',icon:'✍️',name:'Recopier',desc:'Écris avec le modèle sous les yeux.'},
+ {id:'fill',icon:'🧩',name:'Compléter',desc:'Retrouve les lettres manquantes.'},
+ {id:'memory',icon:'🧠',name:'Mémoriser',desc:'Observe le mot, cache-le, puis écris-le.'},
+ {id:'dictation',icon:'🔊',name:'Dictée',desc:'Écoute le mot, puis écris-le sans modèle.'}
+];
+const ALL={id:'all',name:'Tous les thèmes',emoji:'🌈',color:'#6c819d'};
+const $=id=>document.getElementById(id);
+const normalize=s=>s.normalize('NFC').trim().toLocaleLowerCase('fr').replace(/[’‘ʼ]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ');
+const altSpellings={
+ "la maitresse":["la maîtresse"],"le maitre":["le maître"],"fraiche":["fraîche"]
+};
+const same=(input,word)=>[word,...(altSpellings[word]||[])].some(x=>normalize(x)===normalize(input));
+function entries(theme,group='all'){
+ const res=[];
+ for(const t of theme.id==='all'?THEMES:[theme]){
+  t.groups.forEach(([category,words],i)=>{
+   if(group!=='all'&&String(i)!==group)return;
+   words.split(';').forEach(w=>{
+    let [word,clue='']=w.split('|');
+    res.push({word,clue,category,theme:t.name,themeId:t.id,emoji:t.emoji});
+   });
+  });
+ }
+ // Une occurrence d'une même graphie dans les séries mixtes.
+ const seen=new Set();return res.filter(x=>{const key=normalize(x.word);if(seen.has(key))return false;seen.add(key);return true;});
+}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeMask(word){
+ const ch=Array.from(word),indices=[];
+ // Garde les déterminants et les espaces visibles, puis masque au moins une lettre du mot.
+ const first=word.match(/^(?:le |la |les |un |une |du |l[’'])/i)?.[0].length||0;
+ ch.forEach((c,i)=>{if(i>=first&&/\p{L}/u.test(c))indices.push(i);});
+ let candidates=indices.slice(1);
+ if(candidates.length===0)candidates=indices;
+ let n=Math.max(1,Math.floor(candidates.length*.38));
+ for(const i of shuffle(candidates).slice(0,n))ch[i]='_';
+ return ch.join('');
+}
+let theme=THEMES[0],group='all',mode='memory',lengthChoice=10;
+let queue=[],position=0,records=[],errors=0,aided=false,finished=false,skipped=false,shown=false,awaitingMemory=false,mask='',reviewSession=false;
+let storedSelection=null;
+const audioSupported=!!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+function show(id){for(const i of ['setup','game','results'])$(i).classList.toggle('hidden',i!==id);window.scrollTo(0,0);}
+function createBtn(el,cls,pressed){let btn=document.createElement('button');btn.type='button';btn.className=cls+(pressed?' selected':'');btn.setAttribute('aria-pressed',String(pressed));el.appendChild(btn);return btn;}
+function renderThemes(){
+ $('themes').replaceChildren();
+ for(const t of [...THEMES,ALL]){
+  let btn=createBtn($('themes'),'theme',theme.id===t.id);
+  btn.style.setProperty('--accent',t.color);
+  let e=document.createElement('span');e.className='emoji';e.setAttribute('aria-hidden','true');e.textContent=t.emoji;
+  let b=document.createElement('b');b.textContent=t.name;
+  let s=document.createElement('small');s.textContent=entries(t).length+' mots';
+  btn.append(e,b,s);
+  btn.addEventListener('click',()=>{theme=t;group='all';renderThemes();renderGroups();renderLengths();});
+ }
+}
+function renderGroups(){
+ const sel=$('groupSelect');sel.replaceChildren();
+ sel.add(new Option('Toutes les catégories','all'));
+ if(theme.id!=='all')theme.groups.forEach(([g,w],i)=>sel.add(new Option(g+' ('+entries(theme,String(i)).length+')',String(i))));
+ sel.value=group;sel.disabled=theme.id==='all';
+}
+function renderModes(){
+ $('modes').replaceChildren();
+ for(const [i,m] of MODES.entries()){
+  let btn=createBtn($('modes'),'mode',m.id===mode);btn.innerHTML='<span class="icon" aria-hidden="true">'+m.icon+'</span><span><b>'+ (i+1)+'. '+m.name+'</b><small>'+m.desc+'</small></span><span class="dot" aria-hidden="true"></span>';
+  btn.onclick=()=>{mode=m.id;renderModes();};
+ }
+ let notice=$('audioSetup');notice.classList.toggle('hidden',mode!=='dictation');
+ notice.textContent=audioSupported?'La voix dépend de celles disponibles dans ton navigateur. Pense à activer le son.':'La synthèse vocale n’est pas disponible ici. Une aide permet d’afficher le mot et de le mémoriser.';
+}
+function renderLengths(){
+ const n=entries(theme,group).length;$('lengths').replaceChildren();
+ if(lengthChoice!=='all'&&lengthChoice>n)lengthChoice='all';
+ for(let len of [5,10,20,'all']){
+  let btn=createBtn($('lengths'),'choice',lengthChoice===len);
+  btn.textContent=len==='all'?'Tous':len;btn.disabled=len!=='all'&&len>n;
+  btn.onclick=()=>{lengthChoice=len;renderLengths();};
+ }
+ $('available').textContent=n+' mots disponibles dans cette sélection.';
+ $('start').disabled=!n;
+}
+function stopSpeech(){if(audioSupported)try{speechSynthesis.cancel()}catch(e){}}
+function startSession(list=null){
+ const pool=list?Array.from(list):entries(theme,group);
+ queue=shuffle(pool).slice(0,list||lengthChoice==='all'?pool.length:lengthChoice);
+ if(!queue.length)return;
+ position=0;records=[];reviewSession=!!list;show('game');prepare();
+}
+function speak(){
+ const e=queue[position];if(!audioSupported){audioFailure();return;}
+ try{
+  stopSpeech(); const voices=speechSynthesis.getVoices();const french=voices.find(v=>v.lang.toLowerCase()==='fr-fr')||voices.find(v=>v.lang.toLowerCase().startsWith('fr'));
+  const utt=new SpeechSynthesisUtterance(e.word);utt.lang='fr-FR';if(french)utt.voice=french;utt.rate=.83;
+  const current=position;utt.onerror=ev=>{if(position===current&&!finished&&ev.error!=='interrupted'&&ev.error!=='canceled')audioFailure();};
+  speechSynthesis.speak(utt);
+ }catch(e){audioFailure();}
+}
+function audioFailure(){
+ if(mode!=='dictation'||finished)return;
+ $('promptClue').textContent='Le son est indisponible. Utilise « Un indice » pour afficher le mot et le mémoriser.';
+}
+function setProgress(){
+ $('counter').textContent='Mot '+Math.min(position+1,queue.length)+' / '+queue.length;
+ $('score').textContent=records.filter(r=>r.status==='first').length+' juste(s) du premier coup';
+ const percent=Math.round(records.length/queue.length*100);
+ $('progressFill').style.width=percent+'%';$('progress').setAttribute('aria-valuenow',percent);
+}
+function prepare(){
+ stopSpeech();const e=queue[position];errors=0;aided=false;finished=false;skipped=false;shown=false;awaitingMemory=mode==='memory';mask=makeMask(e.word);storedSelection=null;
+ $('gameTheme').textContent=(reviewSession?'🔁 Révision · ':theme.emoji+' ')+theme.name;
+ const gameNames={copy:'Recopie le mot',fill:'Complète le mot',memory:'Mémorise le mot',dictation:'Écoute et écris'};
+ const instructions={copy:'Regarde bien le modèle. Recopie-le exactement.',fill:'Retrouve les lettres manquantes et écris tout le mot.',memory:'Prends le temps de bien observer. Cache le modèle quand tu es prêt(e).',dictation:'Écoute autant de fois que tu le souhaites, puis écris le mot entendu.'};
+ $('gameTitle').textContent=gameNames[mode];
+ $('instruction').textContent=instructions[mode];
+ $('categoryClue').textContent=(theme.id==='all'?e.theme+' · ':'')+e.category+(e.clue?' · '+e.clue:'');
+ $('promptLabel').textContent=mode==='dictation'?'Mot à écouter':mode==='memory'?'Lis et observe':mode==='fill'?'Lettres manquantes':'Modèle';
+ $('displayWord').textContent=mode==='dictation'?'':mode==='fill'?mask:e.word;
+ $('displayWord').classList.toggle('masked',mode==='fill');
+ $('displayWord').classList.toggle('hidden',mode==='dictation');
+ $('hideWord').classList.toggle('hidden',!awaitingMemory);
+ $('listen').classList.toggle('hidden',mode!=='dictation');
+ $('listen').disabled=false;
+ $('promptClue').textContent=mode==='dictation'?'Écoute la prononciation du mot.':'';
+ $('answer').value='';$('answer').className='answer';$('answer').disabled=awaitingMemory;$('answer').placeholder=awaitingMemory?'Cache d’abord le modèle…':'Ta réponse ici…';
+ $('feedback').className='feedback';$('feedback').replaceChildren();
+ $('validate').textContent='Vérifier';$('validate').disabled=awaitingMemory;
+ $('hint').classList.toggle('hidden',mode==='copy');$('hint').disabled=awaitingMemory;
+ $('skip').classList.remove('hidden');
+ setKeys(awaitingMemory);setProgress();
+ if(mode==='dictation'&&!audioSupported)audioFailure();
+ if(awaitingMemory)$('hideWord').focus();else if(mode==='dictation')$('listen').focus();else $('answer').focus();
+}
+function setKeys(disabled){for(const b of $('keyboard').querySelectorAll('button'))b.disabled=disabled;}
+function hideForMemory(){
+ awaitingMemory=false;$('displayWord').textContent='?';$('promptLabel').textContent='Mot caché';
+ $('hideWord').classList.add('hidden');$('answer').disabled=false;$('answer').placeholder='Ta réponse ici…';$('validate').disabled=false;$('hint').disabled=false;setKeys(false);
+ $('instruction').textContent='Écris le mot de mémoire, sans regarder le modèle.';$('answer').focus();
+}
+function showHint(){
+ if(finished||awaitingMemory)return;
+ aided=true;
+ if(mode==='dictation' || mode==='memory'){
+  shown=true;$('displayWord').classList.remove('hidden');$('displayWord').classList.remove('masked');
+  $('displayWord').textContent=queue[position].word;$('promptLabel').textContent='Observe le mot, puis cache-le';
+  $('hideWord').classList.remove('hidden');awaitingMemory=true;
+  $('answer').value='';$('answer').disabled=true;$('validate').disabled=true;$('hint').disabled=true;setKeys(true);$('hideWord').focus();
+ }else{
+  $('displayWord').textContent=queue[position].word;
+  $('displayWord').classList.remove('masked');$('promptLabel').textContent='Modèle de secours';$('answer').focus();
+ }
+}
+function feedback(type,message,word='',small=''){
+ const f=$('feedback');f.className='feedback '+type;f.replaceChildren(document.createTextNode(message));
+ if(word){let b=document.createElement('span');b.className='correction';b.textContent=word;f.append(b);}
+ if(small){let p=document.createElement('span');p.className='small';p.textContent=small;f.append(p);}
+}
+function finishQuestion(status){
+ finished=true;skipped=status==='skip';
+ records.push({...queue[position],status});
+ $('answer').disabled=true;setKeys(true);$('hint').classList.add('hidden');$('skip').classList.add('hidden');$('hideWord').classList.add('hidden');$('listen').disabled=true;
+ $('validate').disabled=false;$('validate').textContent=position===queue.length-1?'Voir mon bilan →':'Mot suivant →';setProgress();$('validate').focus();
+}
+function validate(){
+ if(finished){position++;if(position>=queue.length)finishSession();else prepare();return;}
+ if(awaitingMemory)return;
+ const e=queue[position],v=$('answer').value;
+ if(!v.trim()){feedback('bad','Écris une réponse avant de vérifier.');$('answer').focus();return;}
+ if(same(v,e.word)){
+  $('answer').className='answer correct';
+  feedback('good',errors||aided?'✓ Bien joué, tu as réussi !':'✓ Bravo ! C’est la bonne orthographe.');
+  finishQuestion(errors||aided?'corrected':'first');
+ }else{
+  errors++;$('answer').className='answer wrong';
+  feedback('bad','Pas encore ! Observe la bonne orthographe :',e.word,'Réécris le mot en entier pour t’entraîner.');
+  $('answer').value='';$('answer').focus();
+ }
+}
+function pass(){
+ if(finished)return;
+ const e=queue[position];$('answer').className='answer wrong';
+ feedback('bad','Voici l’orthographe à retenir :',e.word,'Tu pourras revoir ce mot à la fin de la séance.');
+ finishQuestion('skip');
+}
+function finishSession(){
+ stopSpeech();show('results');
+ let first=records.filter(x=>x.status==='first').length,corrected=records.filter(x=>x.status==='corrected').length,skips=records.filter(x=>x.status==='skip').length;
+ $('resultDetail').textContent=theme.name+' · '+MODES.find(m=>m.id===mode).name+' · '+queue.length+' mot'+(queue.length>1?'s':'')+' travaillé'+(queue.length>1?'s':'');
+ $('statFirst').textContent=first;$('statCorrected').textContent=corrected;$('statSkipped').textContent=skips;
+ const toReview=records.filter(x=>x.status!=='first');
+ $('reviewList').classList.toggle('hidden',!toReview.length);$('review').classList.toggle('hidden',!toReview.length);$('reviewWords').replaceChildren();
+ for(const e of toReview){let li=document.createElement('li'),w=document.createElement('b'),s=document.createElement('span');w.textContent=e.word;s.textContent=e.status==='skip'?'Passé':'Avec aide / corrigé';li.append(w,s);$('reviewWords').append(li);}
+ $('review').focus();if(!toReview.length)$('again').focus();
+}
+function returnHome(){stopSpeech();show('setup');}
+$('groupSelect').onchange=()=>{group=$('groupSelect').value;renderLengths();};
+$('start').onclick=()=>startSession();
+$('answerForm').onsubmit=e=>{e.preventDefault();validate();};
+$('hideWord').onclick=hideForMemory;
+$('listen').onclick=speak;
+$('hint').onclick=showHint;$('skip').onclick=pass;
+$('home').onclick=()=>{if(records.length||$('answer').value||errors){if(!window.confirm('Quitter la séance en cours ? Le bilan de cette série sera perdu.'))return;}returnHome();};
+$('again').onclick=()=>startSession();$('review').onclick=()=>startSession(records.filter(x=>x.status!=='first'));$('backSetup').onclick=returnHome;
+for(const c of ['à','â','ä','é','è','ê','ë','î','ï','ô','ù','û','ü','ç','œ','’','-']){
+ const b=document.createElement('button');b.type='button';b.className='key';b.textContent=c;b.setAttribute('aria-label','Insérer '+c);
+ b.addEventListener('pointerdown',()=>{const a=$('answer');storedSelection={start:a.selectionStart,end:a.selectionEnd};});
+ b.onclick=()=>{const a=$('answer');if(a.disabled)return;let start=storedSelection?.start??a.selectionStart??a.value.length,end=storedSelection?.end??a.selectionEnd??start;a.setRangeText(c,start,end,'end');storedSelection=null;a.focus();};$('keyboard').append(b);
+}
+renderThemes();renderGroups();renderModes();renderLengths();
+</script>
+</body></html>
